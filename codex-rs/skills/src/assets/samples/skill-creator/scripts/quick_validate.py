@@ -48,6 +48,18 @@ def validate_skill(skill_path):
             f"Unexpected key(s) in SKILL.md frontmatter: {unexpected}. Allowed properties are: {allowed}",
         )
 
+for field in ("license", "allowed-tools"):
+        if field in frontmatter and not isinstance(frontmatter[field], str):
+            return False, f"'{field}' must be a string, got {type(frontmatter[field]).__name__}"
+
+    if "metadata" in frontmatter:
+        metadata = frontmatter["metadata"]
+        if not isinstance(metadata, dict):
+            return False, f"'metadata' must be a mapping, got {type(metadata).__name__}"
+        for key, value in metadata.items():
+            if not isinstance(key, str) or not isinstance(value, str):
+                return False, "'metadata' keys and values must be strings"
+
     if "name" not in frontmatter:
         return False, "Missing 'name' in frontmatter"
     if "description" not in frontmatter:
